@@ -136,7 +136,7 @@
   .hevy-export {
     margin-top: 48px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
   }
-  .hevy-export h3 { font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; color: var(--accent); }
+  .hevy-export h2 { font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; color: var(--accent); }
   .hevy-export p { font-size: 0.78rem; color: var(--text-dim); margin-bottom: 12px; line-height: 1.6; }
   .hevy-list { font-size: 0.78rem; line-height: 2; }
   .hevy-list .day-group { margin-bottom: 16px; }
@@ -166,7 +166,7 @@
   <button class="save-btn" onclick="exportHevy()">📋 Copy Hevy List</button>
 </header>
 
-<div class="filter-bar">
+<div class="filter-bar" role="region" aria-label="Filter by day">
   <span class="filter-label">Filter:</span>
   <button class="filter-btn active" data-day="all" onclick="filterDay('all',this)">All Days</button>
   <button class="filter-btn" data-day="upper_strength" onclick="filterDay('upper_strength',this)">Upper · Strength</button>
@@ -178,7 +178,7 @@
 
 <main id="main"></main>
 
-<div class="toast" id="toast">Copied to clipboard!</div>
+<div class="toast" id="toast" role="status">Copied to clipboard!</div>
 
 <script>
 const PROGRAM = {
@@ -341,7 +341,7 @@ function render(filterDayId) {
     const exportDiv = document.createElement('div');
     exportDiv.className = 'hevy-export';
     exportDiv.innerHTML = `
-      <h3>📱 Your Hevy Setup List</h3>
+      <h2>📱 Your Hevy Setup List</h2>
       <p>Create one template per day in Hevy using your selected exercises below. Copy this, open Hevy → Workout Templates → New Template.</p>
       <div class="hevy-list" id="hevyList"></div>
     `;
