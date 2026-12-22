@@ -32,23 +32,24 @@
     display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px;
   }
   header h1 { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
-  header p { font-size: 0.78rem; color: var(--text-dim); margin-top: 4px; }
+  header p { font-size: 0.82rem; line-height: 1.45; color: var(--text-dim); margin-top: 4px; }
 
   .save-btn {
     background: var(--accent); color: #0f0f0f; border: none; padding: 8px 18px;
-    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-    cursor: pointer; border-radius: 3px; white-space: nowrap; align-self: flex-start;
+    font-family: inherit; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    min-height: 44px; cursor: pointer; border-radius: 3px; white-space: nowrap; align-self: flex-start;
   }
   .save-btn:hover { background: #d8ff55; }
 
   .filter-bar {
-    display: flex; gap: 8px; padding: 14px 32px; border-bottom: 1px solid var(--border);
+    display: flex; gap: 8px; padding: 10px 32px; border-bottom: 1px solid var(--border);
     flex-wrap: wrap; align-items: center;
+    position: sticky; top: 0; z-index: 10; background: var(--bg); /* trocar de dia sem voltar ao topo */
   }
-  .filter-label { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px; }
+  .filter-label { font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px; }
   .filter-btn {
-    padding: 5px 14px; border-radius: 20px; border: 1px solid var(--border);
-    background: var(--surface); color: var(--text-dim); font-size: 0.75rem; cursor: pointer; transition: all 0.15s;
+    padding: 5px 14px; min-height: 40px; border-radius: 20px; border: 1px solid var(--border); flex-shrink: 0;
+    background: var(--surface); color: var(--text-dim); font-family: inherit; font-size: 0.8rem; cursor: pointer; transition: all 0.15s;
   }
   .filter-btn.active, .filter-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(200,240,74,0.07); }
   .filter-btn[data-day="upper_strength"].active { border-color: var(--tag-upper); color: var(--tag-upper); background: rgba(74,143,200,0.07); }
@@ -57,15 +58,22 @@
   .filter-btn[data-day="push_hypertrophy"].active { border-color: var(--tag-push); color: var(--tag-push); background: rgba(200,130,74,0.07); }
   .filter-btn[data-day="legs_hypertrophy"].active { border-color: var(--tag-legs); color: var(--tag-legs); background: rgba(155,74,200,0.07); }
 
-  main { padding: 24px 32px 48px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* A cor do fundo vai de ponta a ponta; o conteúdo para em 1240 px e fica no meio. */
+  header, .filter-bar, main { padding-inline: max(32px, calc((100vw - 1240px) / 2)); }
+  main { padding-top: 24px; padding-bottom: 48px; }
 
   .day-section { margin-bottom: 40px; }
+  /* No computador, dois ou três exercícios por linha: um cartão por linha era quase todo vazio.
+     "start" deixa abrir um cartão sem esticar os vizinhos. */
+  .day-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 10px; align-items: start; }
   .day-header {
     display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding-bottom: 10px;
     border-bottom: 1px solid var(--border);
   }
   .day-tag {
-    padding: 3px 10px; border-radius: 3px; font-size: 0.68rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 3px; font-size: 0.75rem; font-weight: 700;
     letter-spacing: 0.08em; text-transform: uppercase;
   }
   .day-tag.upper_strength { background: rgba(74,143,200,0.18); color: var(--tag-upper); }
@@ -77,7 +85,7 @@
 
   .exercise-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
-    margin-bottom: 10px; overflow: hidden; transition: border-color 0.15s;
+    overflow: hidden; transition: border-color 0.15s;
   }
   .exercise-card.selected { border-color: var(--accent-dim); }
   .exercise-card.selected .card-header { background: rgba(200,240,74,0.04); }
@@ -89,8 +97,8 @@
   .card-header:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .card-header:hover { background: var(--surface2); }
   
-  .ex-name { font-size: 0.88rem; font-weight: 600; }
-  .ex-meta { font-size: 0.73rem; color: var(--text-dim); margin-top: 3px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .ex-name { font-size: 0.95rem; font-weight: 600; }
+  .ex-meta { font-size: 0.8rem; color: var(--text-dim); margin-top: 3px; display: flex; gap: 10px; flex-wrap: wrap; }
   .meta-item { display: flex; align-items: center; gap: 4px; }
   .meta-item svg { flex-shrink: 0; }
 
@@ -104,56 +112,66 @@
   .alts-row {
     margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
   }
-  .alts-label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px; }
+  .alts-label { font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px; }
   .alt-chip {
-    padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border);
-    background: var(--surface2); color: var(--text-dim); font-size: 0.75rem; cursor: pointer;
+    padding: 5px 14px; min-height: 40px; border-radius: 20px; border: 1px solid var(--border); text-align: left;
+    background: var(--surface2); color: var(--text-dim); font-size: 0.82rem; cursor: pointer;
     transition: all 0.15s; user-select: none; font-family: inherit; line-height: inherit;
   }
   .alt-chip.canonical { border-color: var(--border); }
   .alt-chip.selected-alt { border-color: var(--accent); color: var(--accent); background: rgba(200,240,74,0.09); }
+  .alt-chip.selected-alt::before { content: '✓ '; } /* o ✓ marcava o exercício padrão, não o escolhido */
   .alt-chip:hover { border-color: var(--text-dim); color: var(--text); }
   .alt-chip.selected-alt:hover { border-color: var(--accent); }
 
   .notes-box {
     margin-top: 12px; padding: 10px 12px; background: var(--surface2); border-radius: 4px;
-    font-size: 0.77rem; color: var(--text-dim); line-height: 1.6; border-left: 2px solid var(--border);
+    font-size: 0.88rem; color: var(--text-dim); line-height: 1.6; border-left: 2px solid var(--border);
   }
-  .notes-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 4px; display: block; }
+  .notes-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 4px; display: block; }
   .notes-text { color: var(--text); }
 
   .technique-row {
     margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;
   }
   .technique-chip {
-    padding: 3px 10px; border-radius: 3px; font-size: 0.7rem; font-weight: 600;
+    padding: 3px 10px; border-radius: 3px; font-size: 0.78rem; font-weight: 600;
     background: rgba(240,192,64,0.12); color: var(--warn); border: 1px solid rgba(240,192,64,0.25);
   }
   .rpe-chip {
-    padding: 3px 10px; border-radius: 3px; font-size: 0.7rem;
+    padding: 3px 10px; border-radius: 3px; font-size: 0.78rem;
     background: var(--surface2); color: var(--text-dim); border: 1px solid var(--border);
   }
 
   .hevy-export {
     margin-top: 48px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
   }
-  .hevy-export h2 { font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; color: var(--accent); }
-  .hevy-export p { font-size: 0.78rem; color: var(--text-dim); margin-bottom: 12px; line-height: 1.6; }
-  .hevy-list { font-size: 0.78rem; line-height: 2; }
+  .hevy-export h2 { font-size: 0.95rem; font-weight: 700; margin-bottom: 12px; color: var(--accent); }
+  .hevy-export p { max-width: 70ch; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 12px; line-height: 1.6; }
+  .hevy-list { font-size: 0.85rem; line-height: 1.5; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 0 32px; }
   .hevy-list .day-group { margin-bottom: 16px; }
   .hevy-list .day-name { font-weight: 700; color: var(--text); margin-bottom: 4px; }
-  .hevy-list .ex-line { color: var(--text-dim); padding-left: 16px; }
+  .hevy-list .ex-line { color: var(--text-dim); padding: 3px 0 3px 14px; text-indent: -14px; }
   .hevy-list .ex-line span { color: var(--accent); }
 
   .toast {
     position: fixed; bottom: 24px; right: 24px; background: var(--accent); color: #0f0f0f;
-    padding: 10px 18px; border-radius: 4px; font-size: 0.78rem; font-weight: 700;
+    padding: 10px 18px; border-radius: 4px; font-size: 0.85rem; font-weight: 700;
     opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 999;
   }
   .toast.show { opacity: 1; }
 
   @media (max-width: 600px) {
-    header, .filter-bar, main { padding-left: 16px; padding-right: 16px; }
+    header, .filter-bar, main { padding-inline: 16px; }
+    header { padding-block: 20px 16px; }
+    .save-btn { width: 100%; }
+    /* Uma linha só, que rola de lado: em três linhas o filtro ocupava a tela do celular. */
+    .filter-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .filter-label { display: none; }
+    .toast { left: 16px; right: 16px; text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
   }
 </style>
 </head>
@@ -164,17 +182,17 @@
     <h1>Nippard UPPPL → Hevy</h1>
     <p>Bodybuilding Transformation System · Intermediate/Advanced · Select your exercise preferences</p>
   </div>
-  <button class="save-btn" onclick="exportHevy()">📋 Copy Hevy List</button>
+  <button class="save-btn" id="copyBtn" onclick="exportHevy()">📋 Copy Hevy List</button>
 </header>
 
 <div class="filter-bar" role="region" aria-label="Filter by day">
   <span class="filter-label">Filter:</span>
-  <button class="filter-btn active" data-day="all" onclick="filterDay('all',this)">All Days</button>
-  <button class="filter-btn" data-day="upper_strength" onclick="filterDay('upper_strength',this)">Upper · Strength</button>
-  <button class="filter-btn" data-day="lower_strength" onclick="filterDay('lower_strength',this)">Lower · Strength</button>
-  <button class="filter-btn" data-day="pull_hypertrophy" onclick="filterDay('pull_hypertrophy',this)">Pull · Hypertrophy</button>
-  <button class="filter-btn" data-day="push_hypertrophy" onclick="filterDay('push_hypertrophy',this)">Push · Hypertrophy</button>
-  <button class="filter-btn" data-day="legs_hypertrophy" onclick="filterDay('legs_hypertrophy',this)">Legs · Hypertrophy</button>
+  <button class="filter-btn active" aria-pressed="true" data-day="all" onclick="filterDay('all',this)">All Days</button>
+  <button class="filter-btn" aria-pressed="false" data-day="upper_strength" onclick="filterDay('upper_strength',this)">Upper · Strength</button>
+  <button class="filter-btn" aria-pressed="false" data-day="lower_strength" onclick="filterDay('lower_strength',this)">Lower · Strength</button>
+  <button class="filter-btn" aria-pressed="false" data-day="pull_hypertrophy" onclick="filterDay('pull_hypertrophy',this)">Pull · Hypertrophy</button>
+  <button class="filter-btn" aria-pressed="false" data-day="push_hypertrophy" onclick="filterDay('push_hypertrophy',this)">Push · Hypertrophy</button>
+  <button class="filter-btn" aria-pressed="false" data-day="legs_hypertrophy" onclick="filterDay('legs_hypertrophy',this)">Legs · Hypertrophy</button>
 </div>
 
 <main id="main"></main>
@@ -251,6 +269,12 @@ const PROGRAM = {
   ]
 };
 
+// "2 working" is Nippard's shorthand; on the card it needs the noun.
+const setsText = s => s.replace(/(\d+) working/g, (_, n) => `${n} working ${n === '1' ? 'set' : 'sets'}`);
+
+let currentDay = 'all';
+const shownDays = () => PROGRAM.days.filter(d => currentDay === 'all' || d.id === currentDay);
+
 // State: { dayId_exerciseIndex: selectedAlt (string) }
 let selections = {};
 
@@ -267,13 +291,11 @@ function getSelected(dayId, idx, canonical, alts) {
   return selections[k] || canonical;
 }
 
-function render(filterDayId) {
+function render() {
   const main = document.getElementById('main');
   main.innerHTML = '';
 
-  PROGRAM.days.forEach(day => {
-    if (filterDayId !== 'all' && day.id !== filterDayId) return;
-
+  shownDays().forEach(day => {
     const sec = document.createElement('div');
     sec.className = 'day-section';
     sec.dataset.dayId = day.id;
@@ -281,9 +303,11 @@ function render(filterDayId) {
     sec.innerHTML = `
       <div class="day-header">
         <span class="day-tag ${day.id}">${day.label.split('(')[0].trim()}</span>
-        <span class="day-title">${day.label}</span>
+        <h2 class="day-title">${day.label}</h2>
       </div>
+      <div class="day-cards"></div>
     `;
+    const cards = sec.lastElementChild;
 
     day.exercises.forEach((ex, idx) => {
       const key = getKey(day.id, idx);
@@ -296,7 +320,7 @@ function render(filterDayId) {
       const altsHtml = allOptions.map(opt => `
         <button type="button" aria-pressed="${opt === selectedExercise}" class="alt-chip ${opt === selectedExercise ? 'selected-alt' : ''} ${opt === ex.canonical ? 'canonical' : ''}" 
               data-key="${key}" data-opt="${opt}" data-dayid="${day.id}" data-idx="${idx}" onclick="selectAlt(this)">
-          ${opt}${opt === ex.canonical ? ' ✓' : ''}
+          ${opt}${opt === ex.canonical ? ' · default' : ''}
         </button>
       `).join('');
 
@@ -305,7 +329,7 @@ function render(filterDayId) {
           <div>
             <div class="ex-name">${selectedExercise !== ex.canonical ? '⇄ ' : ''}${selectedExercise}</div>
             <div class="ex-meta">
-              <span class="meta-item">🔢 ${ex.sets}</span>
+              <span class="meta-item">🔢 ${setsText(ex.sets)}</span>
               <span class="meta-item">🎯 ${ex.reps} reps</span>
               <span class="meta-item">⏱ ${ex.rest}</span>
             </div>
@@ -331,36 +355,34 @@ function render(filterDayId) {
       `;
 
       if (selectedExercise !== ex.canonical) card.classList.add('selected');
-      sec.appendChild(card);
+      cards.appendChild(card);
     });
 
     main.appendChild(sec);
   });
 
   // Hevy export section
-  if (filterDayId === 'all') {
-    const exportDiv = document.createElement('div');
-    exportDiv.className = 'hevy-export';
-    exportDiv.innerHTML = `
-      <h2>📱 Your Hevy Setup List</h2>
-      <p>Create one template per day in Hevy using your selected exercises below. Copy this, open Hevy → Workout Templates → New Template.</p>
-      <div class="hevy-list" id="hevyList"></div>
-    `;
-    main.appendChild(exportDiv);
-    renderHevyList();
-  }
+  const exportDiv = document.createElement('div');
+  exportDiv.className = 'hevy-export';
+  exportDiv.innerHTML = `
+    <h2>📱 Your Hevy Setup List</h2>
+    <p>Create one routine per day in Hevy using your selected exercises below. Copy the list, then open Hevy → Workout → New Routine.</p>
+    <div class="hevy-list" id="hevyList"></div>
+  `;
+  main.appendChild(exportDiv);
+  renderHevyList();
 }
 
 function renderHevyList() {
   const list = document.getElementById('hevyList');
   if (!list) return;
   let html = '';
-  PROGRAM.days.forEach(day => {
+  shownDays().forEach(day => {
     html += `<div class="day-group"><div class="day-name">${day.label}</div>`;
     day.exercises.forEach((ex, idx) => {
       const sel = getSelected(day.id, idx, ex.canonical, ex.alts);
       const changed = sel !== ex.canonical;
-      html += `<div class="ex-line">${changed ? '⇄ ' : '• '}<span>${sel}</span> — ${ex.sets}, ${ex.reps} reps, ${ex.rest} rest</div>`;
+      html += `<div class="ex-line">${changed ? '⇄ ' : '• '}<span>${sel}</span> — ${setsText(ex.sets)}, ${ex.reps} reps, ${ex.rest} rest</div>`;
     });
     html += '</div>';
   });
@@ -402,15 +424,26 @@ function selectAlt(chip) {
 }
 
 function filterDay(dayId, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  render(dayId);
+  currentDay = dayId;
+  try { localStorage.setItem('nippard_hevy_day', dayId); } catch(e) {}
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.toggle('active', b === btn);
+    b.setAttribute('aria-pressed', String(b === btn));
+  });
+  document.getElementById('copyBtn').textContent = dayId === 'all' ? '📋 Copy Hevy List' : '📋 Copy This Day';
+  // O filtro fica preso no topo: quem troca de dia no meio da página quer ver o começo do dia novo.
+  const bar = document.querySelector('.filter-bar');
+  const preso = bar.getBoundingClientRect().top <= 0 && window.scrollY > 0;
+  render();
+  if (preso) window.scrollTo(0, document.querySelector('header').offsetHeight);
+  // Só rola a barra, nunca a página: no celular os últimos dias ficam fora da tela.
+  bar.scrollLeft = btn.offsetLeft - (bar.clientWidth - btn.offsetWidth) / 2;
 }
 
 function exportHevy() {
   let text = 'JEFF NIPPARD UPPPL → HEVY TEMPLATE\n';
   text += '=====================================\n\n';
-  PROGRAM.days.forEach(day => {
+  shownDays().forEach(day => {
     text += `═══ ${day.label.toUpperCase()} ═══\n`;
     day.exercises.forEach((ex, idx) => {
       const sel = getSelected(day.id, idx, ex.canonical, ex.alts);
@@ -430,11 +463,15 @@ function exportHevy() {
   };
   // Sem permissão (ou sem a API, em navegador de aplicativo) o botão não dizia nada.
   Promise.resolve().then(() => navigator.clipboard.writeText(text))
-    .then(() => aviso('Copied to clipboard!'), () => aviso('Could not copy. Pick All Days and select the list at the bottom.'));
+    .then(() => aviso('Copied to clipboard!'), () => aviso('Could not copy. Select the list at the bottom of the page.'));
 }
 
 loadSelections();
-render('all');
+// Abre no último dia escolhido: na academia, é o treino de hoje.
+let lastDay = null;
+try { lastDay = localStorage.getItem('nippard_hevy_day'); } catch(e) {}
+const lastBtn = [...document.querySelectorAll('.filter-btn')].find(b => b.dataset.day === lastDay);
+if (lastBtn) filterDay(lastDay, lastBtn); else render();
 </script>
   <!-- Aviso de lançamento de álbum do fotos: só desenha algo com um álbum lançado em destaque. Ver o README. -->
   <script src="https://fotos.lucafchala.com/destaque.js" async></script>
