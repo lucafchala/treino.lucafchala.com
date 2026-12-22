@@ -86,6 +86,7 @@
     display: grid; grid-template-columns: 1fr auto; align-items: center;
     padding: 14px 16px; cursor: pointer; gap: 12px;
   }
+  .card-header:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .card-header:hover { background: var(--surface2); }
   
   .ex-name { font-size: 0.88rem; font-weight: 600; }
@@ -107,7 +108,7 @@
   .alt-chip {
     padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border);
     background: var(--surface2); color: var(--text-dim); font-size: 0.75rem; cursor: pointer;
-    transition: all 0.15s; user-select: none;
+    transition: all 0.15s; user-select: none; font-family: inherit; line-height: inherit;
   }
   .alt-chip.canonical { border-color: var(--border); }
   .alt-chip.selected-alt { border-color: var(--accent); color: var(--accent); background: rgba(200,240,74,0.09); }
@@ -293,14 +294,14 @@ function render(filterDayId) {
 
       const allOptions = [ex.canonical, ...ex.alts];
       const altsHtml = allOptions.map(opt => `
-        <span class="alt-chip ${opt === selectedExercise ? 'selected-alt' : ''} ${opt === ex.canonical ? 'canonical' : ''}" 
+        <button type="button" aria-pressed="${opt === selectedExercise}" class="alt-chip ${opt === selectedExercise ? 'selected-alt' : ''} ${opt === ex.canonical ? 'canonical' : ''}" 
               data-key="${key}" data-opt="${opt}" data-dayid="${day.id}" data-idx="${idx}" onclick="selectAlt(this)">
           ${opt}${opt === ex.canonical ? ' ✓' : ''}
-        </span>
+        </button>
       `).join('');
 
       card.innerHTML = `
-        <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleCard(this)">
           <div>
             <div class="ex-name">${selectedExercise !== ex.canonical ? '⇄ ' : ''}${selectedExercise}</div>
             <div class="ex-meta">
@@ -368,8 +369,12 @@ function renderHevyList() {
 
 function toggleCard(header) {
   const card = header.closest('.exercise-card');
-  card.classList.toggle('open');
+  header.setAttribute('aria-expanded', String(card.classList.toggle('open')));
 }
+// O cabeçalho do cartão é um <div>: sem isto, o teclado não chegava às variações.
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card-header')) { e.preventDefault(); toggleCard(e.target); }
+});
 
 function selectAlt(chip) {
   const key = chip.dataset.key;
@@ -384,6 +389,7 @@ function selectAlt(chip) {
   // Update chips
   document.querySelectorAll(`.alt-chip[data-key="${key}"]`).forEach(c => {
     c.classList.toggle('selected-alt', c.dataset.opt === opt);
+    c.setAttribute('aria-pressed', String(c.dataset.opt === opt));
   });
 
   // Update card header
@@ -416,11 +422,15 @@ function exportHevy() {
     text += '\n';
   });
 
-  navigator.clipboard.writeText(text).then(() => {
+  const aviso = msg => {
     const toast = document.getElementById('toast');
+    toast.textContent = msg;
     toast.classList.add('show');
     setTimeout(() => toast.classList.remove('show'), 2200);
-  });
+  };
+  // Sem permissão (ou sem a API, em navegador de aplicativo) o botão não dizia nada.
+  Promise.resolve().then(() => navigator.clipboard.writeText(text))
+    .then(() => aviso('Copied to clipboard!'), () => aviso('Could not copy. Pick All Days and select the list at the bottom.'));
 }
 
 loadSelections();
