@@ -8,9 +8,9 @@
 
 Um arquivo só, `index.html`, sem build. O programa é o objeto `PROGRAM` no `<script>`: dias, exercícios, séries, repetições, descanso e alternativas. Para mudar o treino, edite ali.
 
-- **Filtro por dia** e cartões que abrem com os detalhes de cada exercício.
+- **Filtro por dia** e cartões que abrem com os detalhes de cada exercício, também pelo teclado (Enter ou espaço).
 - **Escolhas salvas só no navegador** (`localStorage`, chave `nippard_hevy_v2`).
-- **"Copy Hevy List"** copia a lista com as escolhas feitas.
+- **"Copy Hevy List"** copia a lista com as escolhas feitas; se o navegador recusar, um aviso diz.
 - **Contrato com o status.lucafchala.com:** a página precisa conter a palavra `Hevy`; é o que o monitor procura.
 
 ## Aviso de lançamento de álbum (fotos)
