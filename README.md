@@ -12,6 +12,7 @@ Um arquivo só, `index.html`, sem build. O programa é o objeto `PROGRAM` no `<s
 - **Cartões** que abrem com os detalhes de cada exercício, também pelo teclado (Enter ou espaço).
 - **Escolhas salvas só no navegador** (`localStorage`, chave `nippard_hevy_v2`).
 - **"Copy Hevy List"** copia a lista com as escolhas feitas. Com um dia filtrado, o botão vira "Copy This Day" e copia só aquele dia. Se o navegador recusar, um aviso diz.
+- **Cabeçalhos** em `_headers`: CSP que não deixa a página carregar nem mandar nada para fora (só o aviso do fotos), e bloqueio de moldura (`frame-ancestors 'none'`).
 - **Contrato com o status.lucafchala.com:** a página precisa conter a palavra `Hevy`; é o que o monitor procura.
 
 ## Aviso de lançamento de álbum (fotos)
@@ -21,6 +22,6 @@ O `index.html` carrega `https://fotos.lucafchala.com/destaque.js` (com `async`, 
 - A faixa vive num shadow root fechado, então o CSS desta página não a afeta e ela não afeta a página. É montada sem `innerHTML` e sem cookie.
 - O × esconde a faixa por 3 dias naquele aparelho (`localStorage`).
 - Se o fotos estiver fora do ar, nada aparece e a página segue normal.
-- O site não tem CSP; se ganhar uma, libere `https://fotos.lucafchala.com` em `script-src` e `connect-src`.
+- A CSP do site (`_headers`) libera `https://fotos.lucafchala.com` em `script-src` e `connect-src` por causa deste aviso.
 - Para tirar: apague a linha do script.
 - O quadro de todos os sites (quais usam este script e quais usam a versão posta pelo servidor) está no `docs/ALBUM.md` do fotos, "Aviso nos outros sites".
