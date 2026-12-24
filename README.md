@@ -12,6 +12,7 @@ Um arquivo só, `index.html`, sem build. O programa é o objeto `PROGRAM` no `<s
 - **Cartões** que abrem com os detalhes de cada exercício, também pelo teclado (Enter ou espaço).
 - **Escolhas salvas só no navegador** (`localStorage`, chave `nippard_hevy_v2`).
 - **"Copy Hevy List"** copia a lista com as escolhas feitas. Com um dia filtrado, o botão vira "Copy This Day" e copia só aquele dia. Se o navegador recusar, um aviso diz.
+- **Endereço errado:** `404.html`, com um 404 de verdade. Sem ela, o Cloudflare Pages devolvia o programa para qualquer endereço.
 - **Cabeçalhos** em `_headers`: CSP que não deixa a página carregar nem mandar nada para fora (só o aviso do fotos), e bloqueio de moldura (`frame-ancestors 'none'`).
 - **Contrato com o status.lucafchala.com:** a página precisa conter a palavra `Hevy`; é o que o monitor procura.
 
