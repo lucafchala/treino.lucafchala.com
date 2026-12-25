@@ -36,3 +36,8 @@ test('todo dia tem botão, e todo exercício tem o que o cartão mostra', () => 
     for (const o of [ex.canonical, ...ex.alts]) assert.doesNotMatch(o, /["<>]/, o);
   }
 });
+
+test('sem JavaScript a página explica por que está vazia, e no papel a letra é preta', () => {
+  assert.match(html, /<main id="main"><noscript><p>[^<]*JavaScript/);
+  assert.match(html, /@media print \{\s*:root \{[^}]*--bg: #fff;[^}]*--text: #000;/);
+});

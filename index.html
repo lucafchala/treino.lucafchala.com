@@ -175,6 +175,14 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
   }
+  /* No papel o navegador tira o fundo, e a letra clara saía cinza. */
+  @media print {
+    :root { --bg: #fff; --surface: #fff; --surface2: #fff; --border: #bbb; --accent: #000; --text: #000; --text-dim: #444; }
+    header { padding: 0 0 12px; }
+    main { padding: 16px 0; }
+    .save-btn, .filter-bar, .toast, .toggle-icon { display: none !important; }
+    .exercise-card { break-inside: avoid; }
+  }
 </style>
 <!-- O primeiro desenho espera o app.js (blocking="render"), então a página já nasce com a lista. O aviso de álbum do
      fotos não segura nada: é pedido cedo, aqui, para chegar a tempo de sair junto, e roda no fim do <body>. -->
@@ -201,7 +209,7 @@
   <button class="filter-btn" aria-pressed="false" data-day="legs_hypertrophy">Legs · Hypertrophy</button>
 </div>
 
-<main id="main"></main>
+<main id="main"><noscript><p>The exercise list needs JavaScript. Turn it on in your browser and reload the page.</p></noscript></main>
 
 <div class="toast" id="toast" role="status">Copied to clipboard!</div>
 
