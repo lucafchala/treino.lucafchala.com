@@ -12,6 +12,7 @@ Sem build: `index.html` (estrutura e estilo) e `app.js`. O programa é o objeto 
 - **Cartões** que abrem com os detalhes de cada exercício, também pelo teclado (Enter ou espaço).
 - **Escolhas salvas só no navegador** (`localStorage`, chave `nippard_hevy_v2`).
 - **"Copy Hevy List"** copia a lista com as escolhas feitas. Com um dia filtrado, o botão vira "Copy This Day" e copia só aquele dia. Se o navegador recusar, um aviso diz.
+- **Impresso ou em PDF**, sai em preto no branco, sem os botões; os cartões abertos saem com os detalhes. Sem JavaScript, a página diz que precisa dele.
 - **Endereço errado:** `404.html`, com um 404 de verdade. Sem ela, o Cloudflare Pages devolvia o programa para qualquer endereço.
 - **Cabeçalhos** em `_headers`: CSP que não deixa a página carregar nem mandar nada para fora (só o aviso do fotos), e bloqueio de moldura (`frame-ancestors 'none'`). Só roda script de arquivo: um `<script>` ou `onclick` escrito no HTML não roda, então todo botão é tratado no ouvinte de `click` do `app.js`. A mesma regra barra o script contra robôs que a Cloudflare põe nas páginas, e com ele o cookie de 1 ano que ele gravava.
 - **O primeiro desenho espera o `app.js`** (`blocking="render"`, só funciona no `<head>`): a página nasce com a lista pronta.
