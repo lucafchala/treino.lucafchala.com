@@ -40,6 +40,8 @@
     min-height: 44px; cursor: pointer; border-radius: 3px; white-space: nowrap; align-self: flex-start;
   }
   .save-btn:hover { background: #d8ff55; }
+  /* O alto contraste do Windows apaga o fundo: sem borda, o botão vira texto solto. */
+  @media (forced-colors: active) { .save-btn { border: 1px solid; } }
 
   .filter-bar {
     display: flex; gap: 8px; padding: 10px 32px; border-bottom: 1px solid var(--border);
