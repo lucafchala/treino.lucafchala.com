@@ -1,7 +1,7 @@
 # O script e os onclick ficam no próprio index.html, daí o 'unsafe-inline'. De fora,
 # só o aviso de álbum do fotos (destaque.js) carrega.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://fotos.lucafchala.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://fotos.lucafchala.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://fotos.lucafchala.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
