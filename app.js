@@ -81,9 +81,22 @@ let selections = {};
 function loadSelections() {
   try { const s = localStorage.getItem('nippard_hevy_v2'); if (s) selections = JSON.parse(s); } catch(e) {}
 }
-function saveSelections() {
+// Relê antes de gravar: a lista salva é uma só, e outra aba aberta há dias
+// gravava a dela por cima, apagando a escolha feita aqui.
+function saveSelection(key, opt) {
+  loadSelections();
+  selections[key] = opt;
   try { localStorage.setItem('nippard_hevy_v2', JSON.stringify(selections)); } catch(e) {}
 }
+// E a aba que volta à tela mostra o que está salvo agora. O redesenho fecha os
+// cartões abertos, então só acontece se algo mudou.
+function followSelections() {
+  const antes = JSON.stringify(selections);
+  loadSelections();
+  if (JSON.stringify(selections) !== antes) render();
+}
+window.addEventListener('storage', e => { if (e.key === 'nippard_hevy_v2') followSelections(); });
+window.addEventListener('pageshow', e => { if (e.persisted) followSelections(); });
 
 function getKey(dayId, idx) { return `${dayId}_${idx}`; }
 function getSelected(dayId, idx, canonical, alts) {
@@ -214,8 +227,7 @@ function selectAlt(chip) {
   const idx = parseInt(chip.dataset.idx);
   const ex = PROGRAM.days.find(d => d.id === dayId).exercises[idx];
 
-  selections[key] = opt;
-  saveSelections();
+  saveSelection(key, opt);
 
   // Update chips
   document.querySelectorAll(`.alt-chip[data-key="${key}"]`).forEach(c => {

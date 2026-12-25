@@ -10,7 +10,7 @@ Sem build: `index.html` (estrutura e estilo) e `app.js`. O programa é o objeto 
 
 - **Filtro por dia**, preso no topo ao rolar. O último dia escolhido fica salvo no navegador (`localStorage`, chave `nippard_hevy_day`) e é o que abre na próxima visita.
 - **Cartões** que abrem com os detalhes de cada exercício, também pelo teclado (Enter ou espaço).
-- **Escolhas salvas só no navegador** (`localStorage`, chave `nippard_hevy_v2`).
+- **Escolhas salvas só no navegador** (`localStorage`, chave `nippard_hevy_v2`). Duas abas abertas não apagam a escolha uma da outra: a lista é relida antes de gravar, e a aba que volta à tela mostra o que está salvo.
 - **"Copy Hevy List"** copia a lista com as escolhas feitas. Com um dia filtrado, o botão vira "Copy This Day" e copia só aquele dia. Se o navegador recusar, um aviso diz.
 - **Impresso ou em PDF**, sai em preto no branco, sem os botões; os cartões abertos saem com os detalhes. Sem JavaScript, a página diz que precisa dele.
 - **Endereço errado:** `404.html`, com um 404 de verdade. Sem ela, o Cloudflare Pages devolvia o programa para qualquer endereço.
