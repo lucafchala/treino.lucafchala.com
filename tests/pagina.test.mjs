@@ -41,3 +41,14 @@ test('sem JavaScript a página explica por que está vazia, e no papel a letra �
   assert.match(html, /<main id="main"><noscript><p>[^<]*JavaScript/);
   assert.match(html, /@media print \{\s*:root \{[^}]*--bg: #fff;[^}]*--text: #000;/);
 });
+
+test('duas abas abertas: a escolha de uma não apaga a da outra', () => {
+  const trecho = js.slice(js.indexOf('let selections = {};'), js.indexOf('function getKey('));
+  const salvo = new Map();
+  const localStorage = { getItem: (k) => salvo.get(k) ?? null, setItem: (k, v) => salvo.set(k, v) };
+  const aba = () => vm.runInNewContext(`${trecho} ({ saveSelection })`, { localStorage, window: { addEventListener() {} }, render() {} });
+  const [a, b] = [aba(), aba()];
+  a.saveSelection('push_0', 'Dumbbell Press');
+  b.saveSelection('pull_1', 'Cable Row');
+  assert.deepEqual(JSON.parse(salvo.get('nippard_hevy_v2')), { push_0: 'Dumbbell Press', pull_1: 'Cable Row' });
+});
